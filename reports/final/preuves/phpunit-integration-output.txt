@@ -1,0 +1,25 @@
+﻿PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.12
+Configuration: C:\xampp\htdocs\pfa-main\phpunit.xml
+
+.........                                                           9 / 9 (100%)
+
+Time: 00:13.723, Memory: 10.00 MB
+
+Patient Auth Integration (SahtekTests\Integration\PatientAuthIntegration)
+ Ô£ö Register then connect patient
+ Ô£ö Patient cannot connect with wrong password after register
+
+Rendez Vous Flow Integration (SahtekTests\Integration\RendezVousFlowIntegration)
+ Ô£ö Book new slot after adding availability
+ Ô£ö Notification after appointment validation scenario
+ Ô£ö Doctor upcoming list reflects valid appointments only
+
+Robustness Integration (SahtekTests\Integration\RobustnessIntegration)
+ Ô£ö Search users with special characters does not crash
+ Ô£ö Connect user with very long password fails safely
+ Ô£ö Patient register with utf 8 name
+ Ô£ö Disponibilite existe with invalid date returns false
+
+OK (9 tests, 20 assertions)

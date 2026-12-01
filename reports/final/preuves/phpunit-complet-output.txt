@@ -1,0 +1,79 @@
+﻿PHPUnit 11.5.55 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.12
+Configuration: C:\xampp\htdocs\pfa-main\phpunit.xml
+
+.................................................                 49 / 49 (100%)
+
+Time: 01:11.986, Memory: 10.00 MB
+
+Auth And User (SahtekTests\Unit\AuthAndUser)
+ Ô£ö Connect user success
+ Ô£ö Connect user wrong password
+ Ô£ö Connect user unknown email
+ Ô£ö Add medecin success
+ Ô£ö Add medecin duplicate email
+ Ô£ö Get all users and search users
+ Ô£ö Stats and rendez vous queries
+ Ô£ö Patient register hashes password and getters
+ Ô£ö Patient get by id rejects doctor
+ Ô£ö Patient update profile
+ Ô£ö Patient change password success
+ Ô£ö Patient change password wrong current
+ Ô£ö Utilisateur and admin stats
+
+Disponibilite Model (SahtekTests\Unit\DisponibiliteModel)
+ Ô£ö Constructor stores fields
+ Ô£ö Get by medecin excludes past dates
+ Ô£ö Existe returns false for unknown slot
+ Ô£ö Delete with wrong doctor does not remove slot
+
+Medecin Model (SahtekTests\Unit\MedecinModel)
+ Ô£ö Get infos returns hopital and specialite
+ Ô£ö Get infos returns false for patient id
+ Ô£ö Get prochains rendez vous excludes cancelled
+ Ô£ö Get prochains rendez vous empty for doctor without future rdv
+
+Medical Workflow (SahtekTests\Unit\MedicalWorkflow)
+ Ô£ö Disponibilite save existe get by medecin and delete
+ Ô£ö Delete disponibilite wrong doctor does not remove slot
+ Ô£ö Rendez vous availability scenarios
+ Ô£ö Notification generated unread
+ Ô£ö Medecin infos and upcoming appointments
+
+Notification Model (SahtekTests\Unit\NotificationModel)
+ Ô£ö Generer notification persists unread row
+ Ô£ö Multiple notifications for same user
+
+Patient Auth Integration (SahtekTests\Integration\PatientAuthIntegration)
+ Ô£ö Register then connect patient
+ Ô£ö Patient cannot connect with wrong password after register
+
+Rendez Vous Flow Integration (SahtekTests\Integration\RendezVousFlowIntegration)
+ Ô£ö Book new slot after adding availability
+ Ô£ö Notification after appointment validation scenario
+ Ô£ö Doctor upcoming list reflects valid appointments only
+
+Rendez Vous Model (SahtekTests\Unit\RendezVousModel)
+ Ô£ö Occupied slot is not available
+ Ô£ö Free slot inside availability window is available
+ Ô£ö Cancelled appointment does not block slot
+ Ô£ö Unknown doctor has no conflict
+ Ô£ö Finished status would free slot
+
+Robustness Integration (SahtekTests\Integration\RobustnessIntegration)
+ Ô£ö Search users with special characters does not crash
+ Ô£ö Connect user with very long password fails safely
+ Ô£ö Patient register with utf 8 name
+ Ô£ö Disponibilite existe with invalid date returns false
+
+Traitement Functions (SahtekTests\Unit\TraitementFunctions)
+ Ô£ö Connect user rejects empty password
+ Ô£ö Connect user rejects invalid email format still queries
+ Ô£ö Add medecin trims nom and uses default specialite
+ Ô£ö Search users returns empty for unknown term
+ Ô£ö Get user by id returns false when missing
+ Ô£ö Get rdv patient returns empty for unknown patient
+ Ô£ö Get rdv medecin orders by date ascending
+
+OK (49 tests, 124 assertions)

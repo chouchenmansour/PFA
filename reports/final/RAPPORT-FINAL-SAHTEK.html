@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rapport Final — Sahtek</title>
+  <link rel="stylesheet" href="file:///C:/xampp/htdocs/pfa-main/reports/assets/report-style.css">
+</head>
+<body>
+  <div class="cover">
+    <p class="cover-ministry">Ministère de l'Enseignement Supérieur et de la Recherche Scientifique</p>
+    <p class="cover-uni">Université — Projet PFE</p>
+    <h1 class="cover-title">Rapport Final de Validation des Tests</h1>
+    <p class="cover-project">Plateforme médicale <strong>Sahtek</strong></p>
+    <p class="cover-meta">Répertoire : C:\xampp\htdocs\pfa-main</p>
+    <p class="cover-meta">Année universitaire 2025–2026</p>
+    <p class="cover-date">22 mai 2026</p>
+  </div>
+  <div class="content">
+    <p><strong>Projet PFE — Plateforme médicale Sahtek</strong><br />
+<strong>Répertoire :</strong> <code>C:\xampp\htdocs\pfa-main</code><br />
+<strong>Année universitaire :</strong> 2025–2026<br />
+<strong>Date d'exécution :</strong> 22 mai 2026</p>
+<hr />
+<h2>Table des matières</h2>
+<ol>
+<li>Introduction</li>
+<li>Méthodologie d'exécution des tests</li>
+<li>Rappel des objectifs de test</li>
+<li>Résultats détaillés des tests</li>
+<li>Métriques qualité globales</li>
+<li>Synthèse et recommandations</li>
+<li>Conclusion</li>
+<li>Annexe — Captures et preuves</li>
+</ol>
+<hr />
+<h2>1. Introduction</h2>
+<p>Ce document présente <strong>l'exécution et les résultats réels</strong> des activités de test définies dans le Plan de Validation des Tests (PVT).</p>
+<h3>Contexte du projet</h3>
+<p><strong>Sahtek</strong> est une application de gestion de rendez-vous médicaux (patients, médecins, secrétariat, admin). Les tests automatisés ciblent la <strong>logique métier PHP</strong> (<code>model/</code> + <code>controller/traitement.php</code>) avec PHPUnit 11 sur environnement local <strong>XAMPP</strong>.</p>
+<h3>Objectifs de ce rapport</h3>
+<ul>
+<li>Présenter les tests <strong>exécutés</strong> (unitaires + intégration)</li>
+<li>Analyser les <strong>résultats obtenus</strong> et la <strong>couverture de code</strong></li>
+<li>Documenter les <strong>preuves</strong> (captures terminal, sorties texte)</li>
+<li>Évaluer la <strong>qualité</strong> du système avant soutenance PFE</li>
+</ul>
+<hr />
+<h2>2. Méthodologie d'exécution des tests</h2>
+<h3>2.1 Environnement de test</h3>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS</td>
+<td>Windows 10/11</td>
+</tr>
+<tr>
+<td>Serveur</td>
+<td>XAMPP — Apache + MySQL</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>8.2.12</td>
+</tr>
+<tr>
+<td>PHPUnit</td>
+<td>11.5.55</td>
+</tr>
+<tr>
+<td>Xdebug</td>
+<td>3.5.1 (couverture)</td>
+</tr>
+<tr>
+<td>Base test</td>
+<td><code>sahtek_unit_test</code> (port <strong>3307</strong>)</td>
+</tr>
+<tr>
+<td>Projet</td>
+<td><code>C:\xampp\htdocs\pfa-main</code></td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Outils utilisés</h3>
+<ul>
+<li><strong>PHPUnit 11</strong> — tests unitaires et intégration</li>
+<li><strong>Composer</strong> — scripts <code>test</code>, <code>test:unit</code>, <code>test:integration</code>, <code>test:coverage</code></li>
+<li><strong>Xdebug</strong> — rapport HTML <code>build/coverage/</code></li>
+<li><strong>PowerShell</strong> — exécution et archivage des preuves</li>
+</ul>
+<h3>2.3 Approche d'exécution</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Méthode</th>
+<th>Nombre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests unitaires</td>
+<td>PHPUnit <code>Sahtek Unit Tests</code></td>
+<td><strong>40</strong></td>
+</tr>
+<tr>
+<td>Tests intégration</td>
+<td>PHPUnit <code>Sahtek Integration Tests</code></td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><code>composer test</code></td>
+<td><strong>49</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Rappel des objectifs de test</h2>
+<ul>
+<li>Vérifier <strong>ConnectUser</strong>, inscription patient, ajout médecin.</li>
+<li>Valider <strong>créneaux RDV</strong> (occupé / libre / annulé).</li>
+<li>Tester <strong>disponibilités</strong> et <strong>notifications</strong>.</li>
+<li>Atteindre <strong>≥ 80 %</strong> de couverture sur le périmètre PHPUnit.</li>
+</ul>
+<p><strong>Résultat global : objectifs atteints</strong> (98,89 % lignes, 49/49 PASS).</p>
+<hr />
+<h2>4. Résultats détaillés des tests</h2>
+<h3>4.1 Tests fonctionnels (unitaires)</h3>
+<p>Format : <em>Scénario → Résultat attendu → Résultat obtenu → Statut</em></p>
+<hr />
+<h4>TF-01 — Connexion patient valide</h4>
+<ul>
+<li><strong>Scénario :</strong> <code>ConnectUser</code> avec identifiants seed.</li>
+<li><strong>Résultat attendu :</strong> tableau utilisateur, rôle <code>PATIENT</code>.</li>
+<li><strong>Résultat obtenu :</strong> Succès — email et rôle conformes.</li>
+<li><strong>Code :</strong> <code>tests/Unit/AuthAndUserTest.php</code> — <code>testConnectUserSuccess</code></li>
+<li><strong>Statut :</strong> <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-02 — Connexion mot de passe incorrect</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> <code>false</code> — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-03 — Connexion email inconnu</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> <code>false</code> — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-04 — Ajout médecin + hash</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> médecin créé, <code>password_verify</code> OK — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-05 — Email médecin dupliqué</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> <code>'email_exists'</code> — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-06 — Statistiques et listes RDV</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> <code>getStats</code>, <code>getRdvPatient</code>, <code>getRdvMedecin</code> cohérents — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-07 — Inscription patient</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> hash BCRYPT, getters nom/prénom — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-08 — Profil et mot de passe patient</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> update OK ; exception si mauvais mot de passe actuel — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-09 — Créneaux rendez-vous</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> créneau occupé rejeté ; annulé libère le slot — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-10 — Disponibilités médecin</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> save / delete / existe conformes — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-11 — Notifications</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> notification <code>lu=0</code> persistée — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-12 — Fiche médecin</h4>
+<ul>
+<li><strong>Résultat obtenu :</strong> Cardiologie + Hopital Test ; false pour patient — <strong>PASS</strong></li>
+</ul>
+<hr />
+<h4>TF-13 — Edge cases traitement.php</h4>
+<ul>
+<li><strong>Scénario :</strong> champs vides, recherche vide, trim nom médecin.</li>
+<li><strong>Résultat obtenu :</strong> tous les cas gérés sans crash — <strong>PASS</strong>  </li>
+<li><strong>Tests :</strong> <code>TraitementFunctionsTest</code> (7 tests)</li>
+</ul>
+<hr />
+<h3>4.2 Tests d'intégration</h3>
+<h4>INT-01 — Parcours inscription + connexion patient</h4>
+<ul>
+<li><strong>Scénario :</strong> <code>Patient::register</code> puis <code>ConnectUser</code>.</li>
+<li><strong>Résultat obtenu :</strong> parcours complet OK — <strong>PASS</strong>  </li>
+<li><strong>Test :</strong> <code>PatientAuthIntegrationTest::testRegisterThenConnectPatient</code></li>
+</ul>
+<h4>INT-02 — Mauvais mot de passe après inscription</h4>
+<ul>
+<li><strong>Statut :</strong> <strong>PASS</strong></li>
+</ul>
+<h4>INT-03 — Chaîne disponibilité → RDV → conflit</h4>
+<ul>
+<li><strong>Scénario :</strong> ajout créneau, réservation, créneau suivant libre.</li>
+<li><strong>Résultat obtenu :</strong> conflit détecté sur même heure — <strong>PASS</strong>  </li>
+<li><strong>Test :</strong> <code>RendezVousFlowIntegrationTest::testBookNewSlotAfterAddingAvailability</code></li>
+</ul>
+<h4>INT-04 — Notification après validation RDV</h4>
+<ul>
+<li><strong>Statut :</strong> <strong>PASS</strong></li>
+</ul>
+<h4>INT-05 — Liste prochains RDV médecin</h4>
+<ul>
+<li><strong>Statut :</strong> <strong>PASS</strong></li>
+</ul>
+<h4>INT-06 — Robustesse (4 tests)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scénario</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROB-01</td>
+<td>Recherche caractères spéciaux</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ROB-02</td>
+<td>Mot de passe 5000 caractères</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ROB-03</td>
+<td>UTF-8 inscription</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>ROB-04</td>
+<td>Date invalide disponibilité</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>4.3 Couverture de code (PHPUnit + Xdebug)</h3>
+<p><strong>Commande :</strong> <code>composer test:coverage</code></p>
+<table>
+<thead>
+<tr>
+<th>Métrique</th>
+<th>Résultat</th>
+<th>Objectif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lignes</strong></td>
+<td><strong>98,89 %</strong> (178/180)</td>
+<td>≥ 80 %</td>
+</tr>
+<tr>
+<td><strong>Méthodes</strong></td>
+<td><strong>91,67 %</strong> (22/24)</td>
+<td>≥ 80 %</td>
+</tr>
+<tr>
+<td><strong>Classes</strong></td>
+<td><strong>85,71 %</strong> (6/7)</td>
+<td>≥ 80 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Détail par classe :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Lignes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admin</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>Disponibilite</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>Medecin</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>Notification</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>RendezVous</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>Utilisateur</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>Patient</td>
+<td>96,23 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preuve visuelle :</strong></p>
+<p>!Couverture PHPUnit — 98,89 % lignes</p>
+<p><em>Figure 4.1 — Sortie <code>composer test:coverage</code> : OK (49 tests, 124 assertions), couverture 98,89 %.</em></p>
+<p>Fichier texte : <code>preuves/coverage-summary.txt</code><br />
+Rapport HTML : <code>build/coverage/index.html</code></p>
+<hr />
+<h3>4.4 Tableau récapitulatif — Tests automatisés</h3>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Tests</th>
+<th>Assertions</th>
+<th>Échecs</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit Tests</td>
+<td>40</td>
+<td>—</td>
+<td>0</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>Integration Tests</td>
+<td>9</td>
+<td>—</td>
+<td>0</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>49</strong></td>
+<td><strong>124</strong></td>
+<td><strong>0</strong></td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Métriques qualité globales</h2>
+<table>
+<thead>
+<tr>
+<th>Indicateur</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taux de réussite tests</td>
+<td><strong>100 %</strong> (49/49)</td>
+</tr>
+<tr>
+<td>Couverture lignes</td>
+<td><strong>98,89 %</strong></td>
+</tr>
+<tr>
+<td>Temps exécution complet</td>
+<td>~30–76 s (selon machine)</td>
+</tr>
+<tr>
+<td>Base de test</td>
+<td>Isolée (<code>sahtek_unit_test</code>)</td>
+</tr>
+<tr>
+<td>Régressions détectées</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Synthèse et recommandations</h2>
+<h3>6.1 Bilan global</h3>
+<p>La campagne de tests automatisés Sahtek est <strong>concluante</strong> :</p>
+<ul>
+<li>Tous les scénarios PVT (unitaires) et Final (intégration) sont <strong>PASS</strong></li>
+<li>La couverture dépasse largement le seuil <strong>80 %</strong></li>
+<li>Les preuves sont <strong>reproductibles</strong> via Composer/PHPUnit</li>
+</ul>
+<h3>6.2 Recommandations</h3>
+<table>
+<thead>
+<tr>
+<th>Priorité</th>
+<th>Recommandation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Porter les 2 lignes non couvertes de <code>Patient</code> (méthodes restantes)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Étendre tests manuels sur <code>view/</code> (parcours secrétaire / admin)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Conserver <code>DatabaseTestCase</code> pour toute évolution schéma SQL</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Intégrer <code>composer test</code> dans CI (GitHub Actions) si dépôt distant</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Conclusion</h2>
+<p>Le produit <strong>Sahtek</strong> satisfait les critères de validation définis dans le PVT. Les <strong>49 tests PHPUnit</strong> constituent une preuve objective de la qualité de la logique métier. Le rapport Final, associé aux captures et sorties console archivées, peut être joint au dossier PFE au même titre que les documents de référence <code>pvt.pdf</code> et <code>final.pdf</code>.</p>
+<hr />
+<h2>8. Annexe — Captures et preuves</h2>
+<h3>Annexe B.1 — Exécution complète (49 tests)</h3>
+<p><strong>Commande :</strong></p>
+<pre><code class="language-powershell">cd C:\xampp\htdocs\pfa-main
+vendor\bin\phpunit
+</code></pre>
+<p>!PHPUnit complet — OK 49 tests</p>
+<p><em>Figure B.1 — OK (49 tests, 124 assertions).</em></p>
+<p>Fichier texte : <code>preuves/phpunit-complet-output.txt</code></p>
+<hr />
+<h3>Annexe B.2 — Couverture avec Xdebug</h3>
+<p>!Résumé couverture 98,89 %</p>
+<hr />
+<h3>Annexe B.3 — Tests unitaires seuls (PVT)</h3>
+<pre><code class="language-powershell">composer test:unit
+</code></pre>
+<p>Fichier : <code>../pvt/preuves/phpunit-unit-output.txt</code><br />
+Capture : <code>../pvt/preuves/capture-01-phpunit-unit-ok.png</code></p>
+<hr />
+<h3>Annexe B.4 — Tests intégration seuls</h3>
+<pre><code class="language-powershell">composer test:integration
+</code></pre>
+<p>Fichier : <code>preuves/phpunit-integration-output.txt</code></p>
+<hr />
+<h3>Annexe A — Fichiers de tests (référence code)</h3>
+<table>
+<thead>
+<tr>
+<th>Scénario</th>
+<th>Fichier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auth / users</td>
+<td><code>tests/Unit/AuthAndUserTest.php</code></td>
+</tr>
+<tr>
+<td>Workflow médical</td>
+<td><code>tests/Unit/MedicalWorkflowTest.php</code></td>
+</tr>
+<tr>
+<td>RDV</td>
+<td><code>tests/Unit/RendezVousModelTest.php</code></td>
+</tr>
+<tr>
+<td>Intégration auth</td>
+<td><code>tests/Integration/PatientAuthIntegrationTest.php</code></td>
+</tr>
+<tr>
+<td>Intégration RDV</td>
+<td><code>tests/Integration/RendezVousFlowIntegrationTest.php</code></td>
+</tr>
+</tbody>
+</table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "sahtek/pfa-main",
+  "description": "Tests unitaires et fonctionnels pour le projet Sahtek.",
+  "license": "proprietary",
+  "type": "project",
+  "require-dev": {
+    "phpunit/phpunit": "^11.5"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "SahtekTests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit",
+    "test:unit": "phpunit --testsuite \"Sahtek Unit Tests\"",
+    "test:integration": "phpunit --testsuite \"Sahtek Integration Tests\"",
+    "test:coverage": "phpunit --coverage-html build/coverage --coverage-text"
+  },
+  "config": {
+    "audit": {
+      "block-insecure": false
+    },
+    "sort-packages": true
+  }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+    bootstrap="tests/bootstrap.php"
+    colors="true"
+    cacheDirectory="build/.phpunit.cache"
+    executionOrder="depends,defects"
+>
+    <testsuites>
+        <testsuite name="Sahtek Unit Tests">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Sahtek Integration Tests">
+            <directory>tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory suffix=".php">model</directory>
+            <file>controller/traitement.php</file>
+        </include>
+    </source>
+</phpunit>

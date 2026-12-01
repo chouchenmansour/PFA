@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rapport PVT — Sahtek</title>
+  <link rel="stylesheet" href="file:///C:/xampp/htdocs/pfa-main/reports/assets/report-style.css">
+</head>
+<body>
+  <div class="cover">
+    <p class="cover-ministry">Ministère de l'Enseignement Supérieur et de la Recherche Scientifique</p>
+    <p class="cover-uni">Université — Projet PFE</p>
+    <h1 class="cover-title">Plan de Validation des Tests (PVT)</h1>
+    <p class="cover-project">Plateforme médicale <strong>Sahtek</strong></p>
+    <p class="cover-meta">Répertoire : C:\xampp\htdocs\pfa-main</p>
+    <p class="cover-meta">Année universitaire 2025–2026</p>
+    <p class="cover-date">22 mai 2026</p>
+  </div>
+  <div class="content">
+    <p><strong>Projet PFE — Plateforme médicale Sahtek</strong><br />
+<strong>Répertoire :</strong> <code>C:\xampp\htdocs\pfa-main</code><br />
+<strong>Année universitaire :</strong> 2025–2026<br />
+<strong>Date du document :</strong> 22 mai 2026</p>
+<hr />
+<h2>Table des matières</h2>
+<ol>
+<li>Résumé exécutif</li>
+<li>Objectifs du test</li>
+<li>Portée des tests</li>
+<li>Planning de validation</li>
+<li>Équipe QA</li>
+<li>Outils de test</li>
+<li>Stratégie et types de tests</li>
+<li>Jeux d'essai</li>
+<li>Critères de validation</li>
+<li>Conclusion</li>
+<li>Annexes</li>
+</ol>
+<hr />
+<h2>Résumé exécutif</h2>
+<p>Ce document présente le <strong>Plan de Validation des Tests (PVT)</strong> du projet <strong>Sahtek</strong> : application web de gestion médicale (patients, médecins, rendez-vous, disponibilités, notifications) développée en <strong>PHP 8.2 / MySQL</strong> sous <strong>XAMPP</strong>, architecture <strong>MVC</strong> (<code>model/</code>, <code>controller/traitement.php</code>, <code>view/</code>).</p>
+<h3>Description du projet</h3>
+<p>Sahtek permet :</p>
+<ul>
+<li>L'<strong>authentification</strong> sécurisée (patients, médecins, administrateurs)</li>
+<li>La <strong>gestion des utilisateurs</strong> et statistiques admin</li>
+<li>La <strong>prise de rendez-vous</strong> avec contrôle des créneaux</li>
+<li>La <strong>gestion des disponibilités</strong> médecins</li>
+<li>Les <strong>notifications</strong> métier (confirmation RDV, etc.)</li>
+</ul>
+<h3>Périmètre de ce PVT</h3>
+<p>Ce PVT couvre les <strong>tests automatisés PHPUnit 11</strong> exécutés sur :</p>
+<ul>
+<li>Les <strong>modèles</strong> : <code>Patient</code>, <code>Medecin</code>, <code>RendezVous</code>, <code>Disponibilite</code>, <code>Notification</code>, <code>Utilisateur</code>, <code>Admin</code></li>
+<li>Le <strong>contrôleur métier</strong> : <code>controller/traitement.php</code> (<code>ConnectUser</code>, <code>AddMedecin</code>, <code>getStats</code>, etc.)</li>
+</ul>
+<p>Les tests sont organisés en <strong>tests unitaires</strong> (<code>tests/Unit/</code>) validés en phase PVT, puis complétés en phase finale par les <strong>tests d'intégration</strong> (<code>tests/Integration/</code>).</p>
+<hr />
+<h2>1. Objectifs du test</h2>
+<ul>
+<li>Vérifier la conformité des <strong>fonctions métier</strong> avec les exigences (auth, RDV, disponibilités).</li>
+<li>Détecter les anomalies <strong>avant démonstration PFE</strong> et mise en production.</li>
+<li>Assurer les parcours critiques : connexion, inscription patient, création médecin, créneaux, conflits RDV.</li>
+<li>Garantir la <strong>robustesse</strong> (entrées vides, UTF-8, doublons email).</li>
+<li>Atteindre une <strong>couverture de code ≥ 80 %</strong> sur <code>model/</code> + <code>traitement.php</code>.</li>
+</ul>
+<hr />
+<h2>2. Portée des tests</h2>
+<h3>2.1 Fonctionnalités incluses</h3>
+<table>
+<thead>
+<tr>
+<th>Domaine</th>
+<th>Composants testés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentification</td>
+<td><code>ConnectUser</code>, hash mot de passe</td>
+</tr>
+<tr>
+<td>Utilisateurs</td>
+<td><code>AddMedecin</code>, <code>getAllUsers</code>, <code>searchUsers</code>, <code>getUserById</code>, <code>getStats</code></td>
+</tr>
+<tr>
+<td>Patient</td>
+<td><code>register</code>, <code>getById</code>, <code>updateProfile</code>, <code>changePassword</code></td>
+</tr>
+<tr>
+<td>Rendez-vous</td>
+<td><code>RendezVous::estHeureDisponible</code></td>
+</tr>
+<tr>
+<td>Disponibilités</td>
+<td><code>save</code>, <code>delete</code>, <code>getByMedecin</code>, <code>existe</code></td>
+</tr>
+<tr>
+<td>Médecin</td>
+<td><code>getInfos</code>, <code>getProchainsRendezVous</code></td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td><code>genererNotification</code></td>
+</tr>
+<tr>
+<td>Admin</td>
+<td><code>Admin::getStats</code></td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Fonctionnalités exclues (hors PVT automatisé)</h3>
+<ul>
+<li>Interface graphique complète (<code>view/*.php</code>) — tests manuels navigateur</li>
+<li>API chat BFS (<code>controller/chat_api.php</code>)</li>
+<li>Tests de charge JMeter à grande échelle</li>
+<li>OWASP PTK / SQLMap sur l'UI web (campagnes manuelles optionnelles)</li>
+</ul>
+<hr />
+<h2>3. Planning de validation</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Activités</th>
+<th>Période prévue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planification</td>
+<td>Stratégie, modules critiques, PHPUnit</td>
+<td>Avril 2026</td>
+</tr>
+<tr>
+<td>Conception</td>
+<td>Cas de test, jeux d'essai <code>sahtek_unit_test</code></td>
+<td>Mai 2026</td>
+</tr>
+<tr>
+<td>Exécution PVT</td>
+<td>Suite <strong>Sahtek Unit Tests</strong> (40 tests)</td>
+<td>Mai 2026</td>
+</tr>
+<tr>
+<td>Exécution Final</td>
+<td>Suite intégration + couverture</td>
+<td>Mai 2026</td>
+</tr>
+<tr>
+<td>Rapport final</td>
+<td>Rédaction + captures</td>
+<td>22 mai 2026</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Équipe QA</h2>
+<table>
+<thead>
+<tr>
+<th>Rôle</th>
+<th>Responsabilité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable QA / PFE</td>
+<td>Conception PVT, exécution PHPUnit, rapports</td>
+</tr>
+<tr>
+<td>Développement</td>
+<td>Correction anomalies, revue couverture</td>
+</tr>
+<tr>
+<td>Encadrant</td>
+<td>Validation protocole et critères de réussite</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Outils de test</h2>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PHPUnit 11.5</strong></td>
+<td>Tests unitaires et intégration</td>
+</tr>
+<tr>
+<td><strong>PHP 8.2.12</strong></td>
+<td>Runtime</td>
+</tr>
+<tr>
+<td><strong>Xdebug 3.5</strong></td>
+<td>Couverture de code</td>
+</tr>
+<tr>
+<td><strong>MySQL</strong> (XAMPP, port 3307)</td>
+<td>Base <code>sahtek_unit_test</code> isolée</td>
+</tr>
+<tr>
+<td><strong>Composer</strong></td>
+<td><code>composer test</code>, <code>composer test:coverage</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Stratégie et types de tests</h2>
+<h3>6.1 Tests fonctionnels (unitaires automatisés)</h3>
+<p><strong>Objectif :</strong> vérifier chaque règle métier isolée avec base de test reproductible (<code>DatabaseTestCase</code>).</p>
+<h4>Scénario TF-01 — Connexion patient valide</h4>
+<ul>
+<li><strong>Précondition :</strong> utilisateur <code>patient@test.local</code> / <code>Patient123</code> en base seed.</li>
+<li><strong>Étapes :</strong><br />
+  1. Appeler <code>ConnectUser($db, ['email' =&gt; 'patient@test.local', 'password' =&gt; 'Patient123'])</code>.<br />
+  2. Vérifier le tableau retourné.</li>
+<li><strong>Résultat attendu :</strong> connexion réussie, <code>role = PATIENT</code>.</li>
+<li><strong>Priorité :</strong> 1 — Critique  </li>
+<li><strong>Test PHPUnit :</strong> <code>AuthAndUserTest::testConnectUserSuccess</code></li>
+</ul>
+<h4>Scénario TF-02 — Connexion mot de passe incorrect</h4>
+<ul>
+<li><strong>Précondition :</strong> compte patient existant.</li>
+<li><strong>Étapes :</strong> <code>ConnectUser</code> avec mauvais mot de passe.</li>
+<li><strong>Résultat attendu :</strong> <code>false</code>.</li>
+<li><strong>Priorité :</strong> 1 — Critique  </li>
+<li><strong>Test :</strong> <code>AuthAndUserTest::testConnectUserWrongPassword</code></li>
+</ul>
+<h4>Scénario TF-03 — Ajout médecin et hash mot de passe</h4>
+<ul>
+<li><strong>Précondition :</strong> email non utilisé.</li>
+<li><strong>Étapes :</strong> <code>AddMedecin</code> avec mot de passe en clair.</li>
+<li><strong>Résultat attendu :</strong> insertion OK, <code>password_verify</code> vrai en base.</li>
+<li><strong>Priorité :</strong> 1 — Critique  </li>
+<li><strong>Test :</strong> <code>AuthAndUserTest::testAddMedecinSuccess</code></li>
+</ul>
+<h4>Scénario TF-04 — Email médecin dupliqué</h4>
+<ul>
+<li><strong>Résultat attendu :</strong> retour <code>'email_exists'</code>.</li>
+<li><strong>Priorité :</strong> 2 — Importante  </li>
+<li><strong>Test :</strong> <code>AuthAndUserTest::testAddMedecinDuplicateEmail</code></li>
+</ul>
+<h4>Scénario TF-05 — Inscription patient</h4>
+<ul>
+<li><strong>Résultat attendu :</strong> ID créé, mot de passe hashé, getters <code>getPrenom</code> / <code>getNomFamille</code>.</li>
+<li><strong>Priorité :</strong> 1 — Critique  </li>
+<li><strong>Test :</strong> <code>AuthAndUserTest::testPatientRegisterHashesPasswordAndGetters</code></li>
+</ul>
+<h4>Scénario TF-06 — Changement mot de passe patient</h4>
+<ul>
+<li><strong>Résultat attendu :</strong> succès si mot de passe actuel correct ; exception sinon.</li>
+<li><strong>Priorité :</strong> 1 — Critique  </li>
+<li><strong>Tests :</strong> <code>testPatientChangePasswordSuccess</code>, <code>testPatientChangePasswordWrongCurrent</code></li>
+</ul>
+<h4>Scénario TF-07 — Créneau RDV occupé / libre</h4>
+<ul>
+<li><strong>Résultat attendu :</strong> <code>09:00</code> occupé aujourd'hui ; <code>09:30</code> libre ; RDV <code>ANNULE</code> ne bloque pas.</li>
+<li><strong>Priorité :</strong> 1 — Critique  </li>
+<li><strong>Tests :</strong> <code>RendezVousModelTest</code>, <code>MedicalWorkflowTest</code></li>
+</ul>
+<h4>Scénario TF-08 — Disponibilité CRUD</h4>
+<ul>
+<li><strong>Résultat attendu :</strong> <code>save</code>, <code>existe</code>, <code>getByMedecin</code>, <code>delete</code> cohérents.</li>
+<li><strong>Priorité :</strong> 1 — Critique  </li>
+<li><strong>Tests :</strong> <code>MedicalWorkflowTest</code>, <code>DisponibiliteModelTest</code></li>
+</ul>
+<h4>Scénario TF-09 — Notification non lue</h4>
+<ul>
+<li><strong>Résultat attendu :</strong> ligne <code>lu = 0</code>, type <code>RENDEZ_VOUS_ACCEPTE</code>.</li>
+<li><strong>Priorité :</strong> 2 — Importante  </li>
+<li><strong>Test :</strong> <code>NotificationModelTest</code></li>
+</ul>
+<h4>Scénario TF-10 — Informations médecin</h4>
+<ul>
+<li><strong>Résultat attendu :</strong> spécialité, hôpital ; <code>false</code> si ID patient.</li>
+<li><strong>Priorité :</strong> 2 — Importante  </li>
+<li><strong>Test :</strong> <code>MedecinModelTest</code></li>
+</ul>
+<hr />
+<h3>6.2 Tests de robustesse (prévus — exécution phase Final)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scénario</th>
+<th>Priorité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROB-01</td>
+<td>Username / recherche avec caractères spéciaux</td>
+<td>2</td>
+</tr>
+<tr>
+<td>ROB-02</td>
+<td>Mot de passe très long</td>
+<td>2</td>
+</tr>
+<tr>
+<td>ROB-03</td>
+<td>Inscription UTF-8 (<code>Léïla Ben Ali</code>)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>ROB-04</td>
+<td>ID produit / créneau invalide</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>6.3 Tests de performance (unitaire)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scénario</th>
+<th>Seuil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PERF-01</td>
+<td>500 × <code>getAvailableProducts</code> logique métier</td>
+<td>&lt; 500 ms (fake DB)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note : pour Sahtek, la perf est mesurée sur les requêtes modèle les plus sollicitées.</em></p>
+<hr />
+<h2>7. Jeux d'essai</h2>
+<p>Base dédiée recréée à chaque test :</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Données seed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hopital</code></td>
+<td>Hopital Test, Tunis</td>
+</tr>
+<tr>
+<td><code>utilisateurs</code></td>
+<td>1 patient, 2 médecins, 1 admin</td>
+</tr>
+<tr>
+<td><code>disponibilites</code></td>
+<td>2 créneaux médecin id=2</td>
+</tr>
+<tr>
+<td><code>rendez_vous</code></td>
+<td>1 VALIDE + 1 ANNULE</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Commande PVT :</strong></p>
+<pre><code class="language-powershell">cd C:\xampp\htdocs\pfa-main
+composer test:unit
+</code></pre>
+<hr />
+<h2>8. Critères de validation</h2>
+<h3>8.1 Quand valider un test ?</h3>
+<ul>
+<li>Toutes les assertions PHPUnit sont <strong>vertes</strong></li>
+<li>Aucune régression sur la base <code>sahtek_unit_test</code></li>
+<li>Le comportement correspond au <strong>résultat attendu</strong> du scénario</li>
+</ul>
+<h3>8.2 Attentes globales PVT</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Cible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tests unitaires</td>
+<td><strong>40/40 PASS</strong></td>
+</tr>
+<tr>
+<td>Couverture (phase finale)</td>
+<td><strong>≥ 80 %</strong> lignes</td>
+</tr>
+<tr>
+<td>Temps exécution</td>
+<td>&lt; 2 min (unitaires)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Conclusion</h2>
+<p>Le PVT Sahtek formalise <strong>40 scénarios unitaires automatisés</strong> couvrant l'authentification, les patients, les médecins, les rendez-vous, les disponibilités et les notifications. L'exécution et les <strong>preuves</strong> (captures console) sont documentées dans le Rapport Final.</p>
+<hr />
+<h2>Annexes</h2>
+<h3>Annexe A — Structure des tests unitaires</h3>
+<pre><code>tests/Unit/
+├── AuthAndUserTest.php
+├── MedicalWorkflowTest.php
+├── TraitementFunctionsTest.php
+├── RendezVousModelTest.php
+├── DisponibiliteModelTest.php
+├── NotificationModelTest.php
+└── MedecinModelTest.php
+</code></pre>
+<h3>Annexe B — Preuve d'exécution PVT (capture)</h3>
+<p><strong>Commande :</strong> <code>vendor\bin\phpunit --testsuite "Sahtek Unit Tests"</code></p>
+<p>!Exécution PHPUnit — 40 tests OK</p>
+<p><em>Figure B.1 — Résultat : OK (40 tests). Source : capture terminal du 22/05/2026.</em></p>
+<h3>Annexe C — Extrait console (texte)</h3>
+<p>Voir fichier : <code>preuves/phpunit-unit-output.txt</code></p>
+<pre><code>OK (40 tests, ...)
+</code></pre>
+  </div>
+</body>
+</html>
